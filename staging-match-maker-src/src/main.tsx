@@ -20,10 +20,8 @@ import { QLoading } from './steps/QLoading';
 import { StepCamping, StepTradeNow, StepTradeWhy, StepCampStyle, StepActivities, StepSleep, StepBedroom, StepTow, StepLength, StepGarage, StepMulti, StepSize, StepBuild, StepBudget, StepSummary } from './steps/more';
 import { App } from './results/App';
 import { CustomerPortal, PORTAL_STATES } from './save/v5portal';
-import { savePhaseFromUrl } from './save/SaveFlow';
-import { UnlockScreens } from './save/UnlockScreens';
+import { isShopperCodePhase, savePhaseFromUrl } from './save/SaveFlow';
 import { WelcomePage } from './save/WelcomePage';
-import { matchesUnlocked } from './save/matchesUnlock';
 import './save/save.css';
 import './save/v5.css';
 import './save/welcome.css';
@@ -72,12 +70,12 @@ function Screen() {
   if (screen === 'qload') return <QLoading />;
   if (screen === 'loading') return <Loading />;
   if (state === 'welcome') return <WelcomePage />;
-  if (screen === 'unlock' || state === 'unlock' || savePhaseFromUrl()) return <UnlockScreens />;
   if (screen === 'portal' || (PORTAL_STATES as readonly string[]).includes(state || '')) return <CustomerPortal state={state || 'portal'} />;
-  if (state === 'results' || screen === 'results' || screen === 'matches') {
-    if (!matchesUnlocked()) return <UnlockScreens />;
-    return <App />;
-  }
+  // Matches are not behind a sign-in code. Old unlock and code URLs open the matches.
+  if (
+    state === 'results' || screen === 'results' || screen === 'matches' || screen === 'unlock' || state === 'unlock'
+    || isShopperCodePhase(state) || savePhaseFromUrl()
+  ) return <App />;
   return <Landing query={q.get('q') || ''} locOpen={q.get('loc') === '1'} />;
 }
 

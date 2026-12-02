@@ -4,7 +4,7 @@ import { SiteHeader } from './SiteHeader';
 import { navigate } from '../answers';
 import { findLiveUnit, snapshotMeta } from '../liveRank';
 import { lengthFt, money, prettyClass, storeName, storesFromUrl, unitImg } from './inventory';
-import { markSmartShopperCompleted, matchesUnlocked, setPendingMatchesUrl } from '../save/matchesUnlock';
+import { markSmartShopperCompleted } from '../save/matchesUnlock';
 
 // Known-unit loading screen. Shown after a landing search suggestion is picked.
 // The header sits outside this stage (sticky, full width). The card is centered in the space under it.
@@ -34,12 +34,7 @@ export function Loading() {
       : `?screen=00&q=${encodeURIComponent(stock)}`;
     const t3 = window.setTimeout(() => {
       if (found) markSmartShopperCompleted();
-      if (found && !matchesUnlocked()) {
-        setPendingMatchesUrl(next);
-        navigate('?screen=unlock');
-      } else {
-        navigate(next);
-      }
+      navigate(next);
     }, DURATION);
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
   }, [frozen, storeQ, stock]);

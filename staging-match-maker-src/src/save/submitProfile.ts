@@ -1,4 +1,5 @@
-// Real email OTP + ss_save_progress. The only writer of the customer profile.
+// Optional shopper contact, stored in this browser. Matches do not wait on a sign-in code.
+// ss_save_progress still runs only after an existing verified session (confirmSignInCode). This submit does not start one.
 import type { Answers } from '../answers';
 import { findLiveUnit } from '../liveRank';
 import { snapshotMeta } from '../liveRank';
@@ -81,7 +82,6 @@ export async function submitCustomerProfile(draft: ProfileDraft): Promise<Custom
   }
   const profile = toProfile({ ...draft, email, firstName: draft.firstName || '', lastName: draft.lastName || '', consent: draft.consent }, false);
   writeProfile(profile);
-  await sendOtp(email);
   return profile;
 }
 

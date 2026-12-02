@@ -1,6 +1,12 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { accountInitials, completedSmartShopper, formatMatchCount, matchCountLabel, welcomeHeading } from './matchesUnlock.ts';
+import { accountInitials, completedSmartShopper, formatMatchCount, matchCountLabel, matchesUnlocked, welcomeHeading } from './matchesUnlock.ts';
+
+describe('matchesUnlocked', () => {
+  it('does not wait on a sign-in code', () => {
+    assert.equal(matchesUnlocked(), true);
+  });
+});
 
 describe('welcomeHeading', () => {
   it('uses the first name when it is known', () => {

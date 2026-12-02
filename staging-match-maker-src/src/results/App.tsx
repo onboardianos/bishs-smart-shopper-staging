@@ -100,9 +100,7 @@ export function App() {
   const [view, setView] = useState<View>(() => (q().get('view') === 'list' ? 'list' : 'grid'));
 
   useEffect(() => {
-    if (savePhase === 'save' || savePhase === 'save-error') document.title = "Save Progress · Smart Shopper · Bish's RV";
-    else if (savePhase === 'save-loading') document.title = "Saving your progress · Smart Shopper · Bish's RV";
-    else if (savePhase === 'save-code') document.title = "Enter your sign-in code · Smart Shopper · Bish's RV";
+    if (savePhase === 'save' || savePhase === 'save-error' || savePhase === 'save-network-error') document.title = "Save Progress · Smart Shopper · Bish's RV";
     else if (savePhase === 'save-success') document.title = "Your progress is saved · Smart Shopper · Bish's RV";
     else document.title = tab === 'top3' ? "Your top three · Smart Shopper · Bish's RV" : tab === 'saved' ? "Saved · Smart Shopper · Bish's RV" : "Find your next getaway · Smart Shopper · Bish's RV";
   }, [tab, savePhase]);

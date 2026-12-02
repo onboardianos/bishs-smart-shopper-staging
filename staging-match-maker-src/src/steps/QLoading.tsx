@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { SiteHeader } from './SiteHeader';
 import { loadAnswers, go } from '../answers';
 import { poolOf, E, SNAP, n } from '../session';
-import { markSmartShopperCompleted, matchesUnlocked, setPendingMatchesUrl } from '../save/matchesUnlock';
+import { markSmartShopperCompleted, setPendingMatchesUrl } from '../save/matchesUnlock';
 
 // Question-path loading screen (after Summary → Submit). Title "Getting your matches" (Zach's wording for this screen).
 // Stages are the live bishsos.com/smart-shopper loading stages, filled from this shopper's answers. Ink progress only, no gold.
@@ -23,7 +23,7 @@ export function QLoading() {
     const done = window.setTimeout(() => {
       markSmartShopperCompleted();
       setPendingMatchesUrl('?state=results');
-      go(matchesUnlocked() ? 'results' : 'unlock');
+      go('results');
     }, t * 3 + (reduce ? 150 : 300));
     return () => { ids.forEach(clearTimeout); clearTimeout(done); };
   }, [frozen, reduce]);
