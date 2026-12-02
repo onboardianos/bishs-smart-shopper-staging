@@ -1,5 +1,5 @@
 // Saved customer profile, kept in this browser only.
-// submitCustomerProfile() in submitProfile.ts is the only writer. A verified session then calls ss_save_progress.
+// submitCustomerProfile() writes it. A verified session can still call ss_save_progress. Seeing matches does not require that session.
 import type { Answers } from '../answers';
 
 export const PROFILE_KEY = 'ss-customer-profile-v1';

@@ -1,17 +1,10 @@
-// Matches stay locked until the shopper verifies a 6-digit code or the save-link confirm button.
+// Matches are open. A sign-in code is not required to see them.
 export const UNLOCK_KEY = 'ss-matches-unlocked-v1';
 export const PENDING_MATCHES_KEY = 'ss-pending-matches-url';
 export const SS_COMPLETED_KEY = 'ss-smart-shopper-completed-v1';
 
 export function matchesUnlocked(): boolean {
-  try {
-    if (sessionStorage.getItem(UNLOCK_KEY) === '1') return true;
-    // Local-only preview harness for screenshots and layout review. Never used in production mail.
-    const q = new URLSearchParams(location.search);
-    return q.get('preview') === '1';
-  } catch {
-    return false;
-  }
+  return true;
 }
 
 export function markMatchesUnlocked(): void {

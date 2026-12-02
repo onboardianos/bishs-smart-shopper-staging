@@ -9,9 +9,17 @@ export const SAVE_PHASES = [
 ] as const;
 export type SavePhase = '' | (typeof SAVE_PHASES)[number];
 
+/** Phases that used to block matches on a sign-in code. They never open a screen. */
+const CODE_PHASES = new Set(['unlock', 'save-loading', 'save-code', 'save-code-wrong', 'save-code-expired', 'save-link']);
+
+export function isShopperCodePhase(raw: string | null | undefined): boolean {
+  return CODE_PHASES.has(raw || '');
+}
+
 export function savePhaseFromUrl(): SavePhase {
   const q = new URLSearchParams(location.search);
   const raw = q.get('state') || q.get('save') || '';
+  if (isShopperCodePhase(raw)) return '';
   return (SAVE_PHASES as readonly string[]).includes(raw) ? (raw as SavePhase) : '';
 }
 
